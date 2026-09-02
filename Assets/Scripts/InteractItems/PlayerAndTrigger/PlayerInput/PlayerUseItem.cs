@@ -1,45 +1,97 @@
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerUseItem : MonoBehaviour
 {
-    [SerializeField] private float radusSphereReact;// React player in item
-    [SerializeField] private LayerMask mask;
-    private InputSystem_Actions action;
-    private Collider[] colliders;
-    private void OnEnable()
+
+    [SerializeField] protected float radusSphereReact;// React player in item
+    [SerializeField] protected LayerMask mask;
+    protected Collider[] colliders;
+    protected Vector3 worldCenter;
+    protected InputAction _interactAction;
+    protected InputAction _interactActionSecond;
+
+    protected CharacterController ch;
+
+    [SerializeField, Tooltip("маска чтобы для слоя ключа")] 
+    protected LayerMask maskForGetItem;//inventory item mask
+    public bool key { get; private set; }// immitation inventory for door
+    protected void OnEnable()
     {
-        action = new InputSystem_Actions();
-        action.Player.Enable();
+        ch = GetComponent<CharacterController>();
+        PlayerInput playerInput = GetComponent<PlayerInput>();
+        _interactAction = playerInput.actions.FindAction("Interact");
+        _interactAction.started += OnInteractPressed;
+        _interactActionSecond = playerInput.actions.FindAction("Interact2");
+        _interactActionSecond.started += OnSecondInteract;
     }
-    private void OnDisable()
+    protected void OnDisable()
     {
-        action.Player.Disable();
+        _interactAction.started -= OnInteractPressed;
+        _interactActionSecond.started -= OnSecondInteract;
     }
-    private void Update()
+    protected void OnInteractPressed(InputAction.CallbackContext context)
     {
         UseItem();
     }
-    private void UseItem()
+    private void OnSecondInteract(InputAction.CallbackContext context)// lockUnlock
     {
-        if (action.Player.Interact.WasPressedThisFrame())
+        worldCenter = transform.TransformPoint(ch.center);
+        if (Physics.OverlapSphere(worldCenter, radusSphereReact, mask).Length > 0)
         {
-            colliders = Physics.OverlapSphere(transform.position, radusSphereReact, mask);
-            foreach(Collider collider in colliders)
+            colliders = Physics.OverlapSphere(worldCenter, radusSphereReact, mask);
+
+            foreach (Collider collider in colliders)
             {
-                collider.TryGetComponent<IInteractable>(out IInteractable interactable);
+                ILockable interactable = collider.GetComponentInParent<ILockable>();
+                interactable.LockUnlock(key);
+            }
+        }
+    }
+    protected virtual void UseItem()
+    {
+
+        worldCenter = transform.TransformPoint(ch.center);
+        if (Physics.OverlapSphere(worldCenter, radusSphereReact, mask).Length > 0)
+        {
+            colliders = Physics.OverlapSphere(worldCenter, radusSphereReact, mask);
+
+            foreach (Collider collider in colliders)
+            {
+                IInteractable interactable = collider.GetComponentInParent<IInteractable>();
                 interactable.Interact();
             }
         }
-
-    }
+        if (Physics.OverlapSphere(worldCenter, radusSphereReact, maskForGetItem).Length > 0)
+        {
+            colliders = Physics.OverlapSphere(worldCenter, radusSphereReact, maskForGetItem);
+            foreach (Collider collider in colliders)
+            {
+                IInteractable interactable = collider.GetComponentInParent<IInteractable>();
+                interactable.Interact();
+            }
+            key = true;
+        }
+}
     //Debug 
     private void OnDrawGizmos()
     {
-        Gizmos.color = new Color(0f, 1f, 0f, 0.3f); 
-
-        Gizmos.DrawSphere(transform.position, radusSphereReact);
-
         Gizmos.color = Color.green;
-        Gizmos.DrawWireSphere(transform.position, radusSphereReact);
+
+        if (Application.isPlaying)
+        {
+            worldCenter = transform.TransformPoint(ch.center);
+            Gizmos.DrawSphere(worldCenter, radusSphereReact);
+            Gizmos.DrawWireSphere(worldCenter, radusSphereReact);
+        }
+
+        else
+        {
+            Gizmos.DrawSphere(transform.position + Vector3.up * 0.8f, radusSphereReact);
+            Gizmos.DrawWireSphere(transform.position + Vector3.up * 0.8f, radusSphereReact);
+        }
+
+
+
     }
 }
