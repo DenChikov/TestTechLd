@@ -82,25 +82,26 @@ public class ElevatorController : MonoBehaviour, IInteractable, ISetupZone
         elevatorReact.React();
            
     }
-    //get components toolkit
-    private void OnEnable()
-    {
-        DictWrite();  
-    }
+
     private void Start()
     {
         elevatorReact = GetComponentInChildren<ElevatorTypeReact>();
         elevatorReact.Configure(elevatorSpeed, elevatorDoorSpeed, distanceBetweenFloor, floorDistanceDict);
+        DictWrite();
     }
     private void DictWrite()// dict value every floor
     {
-        for (int i = 0; i < floorCount; i++)
-        {
-            int key = i;
-            float value = key * distanceBetweenFloor;
+        //for (int i = 0; i < floorCount; i++)
+        //{
+        //    int key = i;
+        //    float value = key * distanceBetweenFloor;
 
-            floorDistanceDict[key] = value;
-        }
+        //    floorDistanceDict[key] = value;
+        //}
+        float baseY = elevatorReact.T.position.y;   // стартовая высота кабины
+
+        for (int i = 0; i < floorCount; i++)
+            floorDistanceDict[i] = baseY + i * distanceBetweenFloor;
     }
 
 }

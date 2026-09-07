@@ -7,6 +7,7 @@ public class ElevatorTypeReact : MonoBehaviour
 {
     protected ThirdPersonController p;//off move
     protected Transform t;
+    public Transform T => t;
     protected Tween moveTween;//Tween 
     protected bool withPlayer;//player in Cabine
 
@@ -20,17 +21,24 @@ public class ElevatorTypeReact : MonoBehaviour
     protected float durationElevator;//speed elevator
     protected float distanceBetweenFloor;
     protected Dictionary<int, float> floorDistance; //floor long
+
+    protected float baseY;//zero floor
     protected virtual void Start()
     {
         p = PlayerParametrs.Instance.player.GetComponent<ThirdPersonController>();
         t = transform.Find("Cabine");
+        baseY = t.position.y;
     }
 
     protected virtual void Update()
     {
         if(PlayerInside() != true)
         {
-            ElevatorUI.Instance.Hide();
+            if (uiVisible)
+            {
+                ElevatorUI.Instance.Hide();
+                uiVisible = false;
+            }
         }
     }
 
@@ -49,7 +57,7 @@ public class ElevatorTypeReact : MonoBehaviour
             DoTweenChange(durationElevator, playerFloor, floorDistance);
         if (PlayerInside() == true)
         {
-            uiVisible = !uiVisible;
+            uiVisible = true;
 
             if (uiVisible)
                 ElevatorUI.Instance.Show(
@@ -85,9 +93,10 @@ public class ElevatorTypeReact : MonoBehaviour
     protected void TargetFloor(float _distanceBetweenFloor) //targetFloor move towadrs player or stay
     {
         float playerY = PlayerParametrs.Instance.player.transform.position.y;
-        float cabineY = t.transform.position.y;
-        playerFloor = Mathf.RoundToInt(playerY / _distanceBetweenFloor);
-        cabineFloor = Mathf.RoundToInt(cabineY / _distanceBetweenFloor);
+        float cabineY = t.position.y;
+
+        playerFloor = Mathf.RoundToInt((playerY - baseY) / _distanceBetweenFloor);
+        cabineFloor = Mathf.RoundToInt((cabineY - baseY) / _distanceBetweenFloor);
     }
     protected bool PlayerInside() //player in cabine
     {
