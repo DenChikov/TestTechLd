@@ -16,14 +16,20 @@ MonoBehaviour:
   - type: 0
     prefab: {fileID: 5253840864637298323, guid: 4d2bea8f6872c154fae83b85244fa479, type: 3}
   - type: 1
-    prefab: {fileID: 8014283929296521692, guid: 7ada9b73cb2485b49b4d17bad3be0d3d, type: 3}
+    prefab: {fileID: 1214711166613941234, guid: 6cc43ca9e1ad41344b31cf23286749ac, type: 3}
   - type: 2
     prefab: {fileID: 336510113996900885, guid: 85139499455a3124b8f790f1d07b933f, type: 3}
-  doorController: {fileID: 5166786628610572476, guid: 2df3fa6d0d2af9f4c8d7653cd6d167fc, type: 3}
-  stairDatas:
-  - prefab: {fileID: 0}
   elevatorDatas:
-  - prefab: {fileID: 0}
-  - prefab: {fileID: 0}
-  - prefab: {fileID: 0}
-  - prefab: {fileID: 0}
+  - type: 0
+    prefab: {fileID: 8692321888046113452, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+  - type: 1
+    prefab: {fileID: 5314101909754968276, guid: 5ca313aba16443c4bba7110b9fb25e5c, type: 3}
+  - type: 2
+    prefab: {fileID: 7803863264651175056, guid: 1cea15636f243fb498dd896b1510106d, type: 3}
+  - type: 3
+    prefab: {fileID: 5314101909754968276, guid: 5ca313aba16443c4bba7110b9fb25e5c, type: 3}
+  doorPrefab: {fileID: 3701773738210568259, guid: b9c7d792b415a334baf0cfe09ed61793, type: 3}
+  zoneNoneDoorPrefab: {fileID: 4013660424489289901, guid: 4255700395611584ca0d224bb9e37cb2, type: 3}
+  stairController: {fileID: 3320344819153851006, guid: 04fb84e2414860a4ebfe9603efa5fafa, type: 3}
+  doorController: {fileID: 5166786628610572476, guid: 2df3fa6d0d2af9f4c8d7653cd6d167fc, type: 3}
+  elevatorController: {fileID: 2639699201008909502, guid: c7f75ea5ca254fa419b4eb520676e844, type: 3}

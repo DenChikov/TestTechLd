@@ -4,19 +4,22 @@ using UnityEngine.InputSystem;
 public class PlayerUseItem : MonoBehaviour
 {
 
-    [SerializeField] protected float radusSphereReact;// React player in item
-    [SerializeField] protected LayerMask mask;
-    protected Collider[] colliders;
-    protected Vector3 worldCenter;
-    protected InputAction _interactAction;
-    protected InputAction _interactActionSecond;
+    [SerializeField] private float radusSphereReact;// React player in item
+    [SerializeField] private LayerMask mask;
+    [SerializeField] private bool volumeZone;
+    public bool VolumeZone => volumeZone;
 
-    protected CharacterController ch;
+    private Collider[] colliders;
+    private Vector3 worldCenter;
+    private InputAction _interactAction;
+    private InputAction _interactActionSecond;
 
-    [SerializeField, Tooltip("маска чтобы для слоя ключа")] 
-    protected LayerMask maskForGetItem;//inventory item mask
+    private CharacterController ch;
+
+    [SerializeField, Tooltip("маска чтобы для слоя ключа")]
+    private LayerMask maskForGetItem;//inventory item mask
     public bool key { get; private set; }// immitation inventory for door
-    protected void OnEnable()
+    private void OnEnable()
     {
         ch = GetComponent<CharacterController>();
         PlayerInput playerInput = GetComponent<PlayerInput>();
@@ -25,14 +28,15 @@ public class PlayerUseItem : MonoBehaviour
         _interactActionSecond = playerInput.actions.FindAction("Interact2");
         _interactActionSecond.started += OnSecondInteract;
     }
-    protected void OnDisable()
+    private void OnDisable()
     {
         _interactAction.started -= OnInteractPressed;
         _interactActionSecond.started -= OnSecondInteract;
     }
-    protected void OnInteractPressed(InputAction.CallbackContext context)
+    private void OnInteractPressed(InputAction.CallbackContext context)
     {
-        UseItem();
+        if (!volumeZone)
+            UseItem();
     }
     private void OnSecondInteract(InputAction.CallbackContext context)// lockUnlock
     {
@@ -43,12 +47,12 @@ public class PlayerUseItem : MonoBehaviour
 
             foreach (Collider collider in colliders)
             {
-                ILockable interactable = collider.GetComponentInParent<ILockable>();
+                DoorController interactable = collider.GetComponentInParent<DoorController>();
                 interactable.LockUnlock(key);
             }
         }
     }
-    protected virtual void UseItem()
+    private void UseItem()
     {
 
         worldCenter = transform.TransformPoint(ch.center);
@@ -72,7 +76,7 @@ public class PlayerUseItem : MonoBehaviour
             }
             key = true;
         }
-}
+    }
     //Debug 
     private void OnDrawGizmos()
     {

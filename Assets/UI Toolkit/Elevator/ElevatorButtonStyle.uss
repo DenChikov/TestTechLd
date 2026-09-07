@@ -1,0 +1,30 @@
+.floors {
+    position: absolute;
+    left: 48px;
+    top: 50%;
+    translate: 0 -50%;
+
+    width: 260px;
+    max-height: 400px;
+    padding: 14px;
+    background-color: rgb(38, 40, 44);
+    border-radius: 12px;
+}
+
+.floors .unity-scroll-view__content-container {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.floor-btn {
+    width: 60px;
+    height: 60px;
+    margin: 5px;
+    flex-shrink: 0;
+    font-size: 18px;
+}
+
+.floor-btn--selected {
+    background-color: rgb(255, 178, 66);
+}

@@ -58,7 +58,7 @@ namespace StarterAssets
         private Camera _camera;
 
         //StairLockedMove
-        [HideInInspector] public bool moveStair;
+        [HideInInspector] public bool move;
 
         private void Awake()
         {
@@ -89,7 +89,7 @@ namespace StarterAssets
 
         private void Update()
         {
-            if (!moveStair)
+            if (!move)
             {
                 GroundedCheck();
                 ApplyGravity();

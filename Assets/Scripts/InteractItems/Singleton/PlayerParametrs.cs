@@ -3,7 +3,7 @@ using UnityEngine;
 public class PlayerParametrs : MonoBehaviour
 {
     public static PlayerParametrs Instance { get; private set; }
-    [HideInInspector]public GameObject player { get; private set; } 
+    [HideInInspector]public GameObject player { get; private set; }
 
     private void Awake()
     {

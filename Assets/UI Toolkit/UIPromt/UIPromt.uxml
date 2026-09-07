@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ui:UXML
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xmlns:ui="UnityEngine.UIElements"
+    xmlns:uie="UnityEditor.UIElements"
+    xsi:noNamespaceSchemaLocation="../../../UIElementsSchema/UIElements.xsd"
+>
+    <Style src="UIPromtStyle.uss" />
+    <ui:VisualElement name="prompt-root" class="prompt-root">
+        <ui:VisualElement name="prompt" class="prompt">
+            <ui:Label name="prompt-key" text="E" class="prompt__key" />
+            <ui:Label name="prompt-text" text="Взаимодействовать" class="prompt__text" />
+        </ui:VisualElement>
+        <ui:VisualElement name="prompt-lock" class="prompt" style="display: none;">
+            <ui:Label name="prompt-key-lock" text="F" class="prompt__key" />
+            <ui:Label name="prompt-text-lock" text="Запереть" class="prompt__text" />
+        </ui:VisualElement>
+    </ui:VisualElement>
+</ui:UXML>

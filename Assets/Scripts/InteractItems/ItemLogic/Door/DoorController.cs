@@ -4,42 +4,28 @@ using UnityEditor;
 #endif
 using UnityEngine;
 
-public class DoorController : MonoBehaviour, IInteractable, ILockable
+public class DoorController : MonoBehaviour, IInteractable, ISetupZone
 {
     [SerializeField] private DoorType doorType;
-    [SerializeField] private float sizeInteractZone = 2.0f;
+    [SerializeField] private Vector3 sizeInteractZone = new Vector3 (2f,2f,2f);
     [SerializeField] private InteractItemData interactData;
-    private DoorTypeOpen doorTypeOpen;
+    private DoorReact doorReact;
+    private DoorLockBlock doorLockBlock;
 
+    //DoTweenParameters and door
+    [Header("DoTween Parametrs")]
+    [SerializeField, Tooltip("Поворот у 1 и 2 типа дверей")]
+    private float animPos = 90.0f; // how change door DoTween Vector
+    [SerializeField,Tooltip("Скорость анимации")] private float durationAnim = 1.0f; //anim speed
+    [SerializeField] private bool doorBlocked;//door block
+    [SerializeField] private bool doorLocked;//door block
 
     //editor
 #if UNITY_EDITOR
     public void SetupInteractZone()
     {
-        BoxCollider box = FindInteractTrigger();
-        gameObject.layer = LayerMask.NameToLayer("Interact");
-        box.excludeLayers = LayerMask.GetMask("Player");
-        if (box == null)
-        {  
-            box = gameObject.AddComponent<BoxCollider>();
-            box.size = new Vector3(box.size.x, box.size.y, sizeInteractZone);
-            box.isTrigger = true;
-        }
-        else
-        {
-            box.size = new Vector3(box.size.x, box.size.y, sizeInteractZone);
-        }
-
-    }
-    private BoxCollider FindInteractTrigger()
-    {
-        BoxCollider[] boxes = GetComponents<BoxCollider>();
-        for (int i = 0; i < boxes.Length; i++)
-        {
-            if (boxes[i].isTrigger)
-                return boxes[i];
-        }
-        return null;
+        BoxCollider box = GetComponent<BoxCollider>();
+        ((ISetupZone)this).SetupZone(gameObject, box, sizeInteractZone);
     }
     public void SpawnComponents()
     {
@@ -55,15 +41,27 @@ public class DoorController : MonoBehaviour, IInteractable, ILockable
 #endif
     private void Start()
     {
-        doorTypeOpen = GetComponentInChildren<DoorTypeOpen>();
+        doorReact = GetComponentInChildren<DoorReact>();
+        doorLockBlock = GetComponentInChildren<DoorLockBlock>();
+        Lock();
+        Block();
     }
     public void Interact()
     {
-        doorTypeOpen.UseDoor();
+        doorReact.React(animPos,durationAnim);
     }
     public void LockUnlock(bool key)
     {
-        doorTypeOpen.LockUnlock(key);
+        doorLockBlock.LockUnlock(key, doorReact.DoorOpenClose);
+    }
+    private void Lock()
+    {
+        doorLockBlock.DoorLocked = doorLocked;
+    }
+    private void Block()
+    {
+        doorLockBlock.DoorBlocked = doorBlocked;
+        doorLockBlock.Block();
     }
 
 }

@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &1508056059218462268
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297105813141204995, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8692321888046113452, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      propertyPath: m_Name
+      value: ElevatorDoorFloor
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: -1985432232084564155, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+    - {fileID: 6426100779077480238, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8692321888046113452, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1616795568587422735}
+    - targetCorrespondingSourceObject: {fileID: 8692321888046113452, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 9036367493276970443}
+  m_SourcePrefab: {fileID: 100100000, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+--- !u!1 &7803863264651175056 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8692321888046113452, guid: c4e7cfaf51182a0449ea77c650db11cd, type: 3}
+  m_PrefabInstance: {fileID: 1508056059218462268}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1616795568587422735
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7803863264651175056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc32f841b7c02b640a86905de709b396, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElevatorTypeReactDoor
+--- !u!114 &9036367493276970443
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7803863264651175056}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8de9e3cbb90ef85439f0538e059515e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ElevatorDoors
+  cabinDoor: {fileID: 0}
+  floorDoors: []

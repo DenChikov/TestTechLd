@@ -1,6 +1,5 @@
 using UnityEditor;
 using UnityEditor.UIElements;
-using UnityEngine;
 using UnityEngine.UIElements;
 
 [CustomEditor(typeof(DoorController))]
@@ -18,15 +17,14 @@ public class DoorControllerEditor : Editor
             door.SetupInteractZone();
             MarkDirty(door);
         });
-        root.Add(new Button(() =>
+        SerializedProperty typeProp = serializedObject.FindProperty("doorType");
+        root.TrackPropertyValue(typeProp, _ =>
         {
             DoorController door = (DoorController)target;
-            Undo.RecordObject(door, "Spawn components");
+            Undo.RecordObject(door, "Change door type");
             door.SpawnComponents();
-            door.SetupInteractZone();
             MarkDirty(door);
-        })
-        { text = "Apply Component choose" });
+        });
 
         return root;
     }

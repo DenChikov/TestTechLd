@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using StarterAssets;
 
+
 #if UNITY_EDITOR
 using UnityEditor;
 #endif
@@ -13,10 +14,15 @@ public class StairController : MonoBehaviour, IInteractable
     [SerializeField] private float speedMoveUp; // speed up move stair
     [SerializeField] private float speedMoveDown; // speed down move stair
 
-    [Header("Height Stair")]
+    [Header("Высота лестницы")]
     [SerializeField] private float heightStair;
-    [SerializeField, Tooltip("Add step, how + height")] private GameObject step;
+    [SerializeField, Tooltip("Префаб ступеньки")] private GameObject step;
     [SerializeField, HideInInspector] private List<GameObject> steps = new List<GameObject>();
+
+    [Header("Корректировка начальных точек на землю ")]
+    [SerializeField] private LayerMask groundMask;
+    [SerializeField] private float rayStartOffset = 1f;
+    [SerializeField] private float rayLength = 10f;
 
 
     private List<Vector3> pathPoints = new List<Vector3>();// dots between steps
@@ -25,22 +31,28 @@ public class StairController : MonoBehaviour, IInteractable
 
     //player parametrs for use
     private CharacterController ch; // player height
+    private StarterAssetsInputs input;
     private float sprintPlayer = 1;// use sprint
     private bool isMoving = false;//fix double activate stair moving
 
     private void Start()
     {
         ch = PlayerParametrs.Instance.player.GetComponent<CharacterController>();
+        input = PlayerParametrs.Instance.player.GetComponent<StarterAssetsInputs>();
         if (transform.childCount >= 2)
         {
-            dotA = transform.GetChild(0).gameObject.transform;
-            dotB = transform.GetChild(1).gameObject.transform;
+            dotA = transform.Find("dotA").gameObject.transform;
+            dotB = transform.Find("dotB").gameObject.transform;
 
         }
     }
     public void Interact()
     {
-        if(isMoving) { return; }
+        StairLogic();
+    }
+    private void StairLogic()
+    {
+        if (isMoving) { return; }
         GameObject player = PlayerParametrs.Instance.player;
         BuildPath(player);
         StartCoroutine(InteractCoroutine(player));
@@ -61,23 +73,32 @@ public class StairController : MonoBehaviour, IInteractable
             pathPoints.Add(transform.TransformPoint(localEdge));
         }
         pathPoints.Add(dotB.position);
-        pathPoints[0] = new Vector3(pathPoints[0].x, centerTransformY, pathPoints[0].z);
-        pathPoints[^1] = new Vector3(pathPoints[^1].x, pathPoints[pathPoints.Count - 2].y, pathPoints[^1].z);
+        pathPoints[0] = GroundPoint(dotA, centerTransformY);
+        pathPoints[^1] = GroundPoint(dotB, centerTransformY);
     }
+    private Vector3 GroundPoint(Transform dot, float playerOffsetY)
+    {
+        Vector3 origin = dot.position + Vector3.up * rayStartOffset;
 
+        if (Physics.Raycast(origin, Vector3.down, out RaycastHit hit, rayLength, groundMask))
+            return new Vector3(dot.position.x, hit.point.y + playerOffsetY, dot.position.z);
+
+        return dot.position;   
+    }
     IEnumerator InteractCoroutine(GameObject player)
     {
         isMoving = true;
         bool goUp = (Vector3.Distance(player.transform.position, dotA.position) <
                 Vector3.Distance(player.transform.position, dotB.position));
         ThirdPersonController p = player.GetComponent<ThirdPersonController>();
-        p.moveStair = true;
+        p.move = true;
 
         if (goUp)
         {
             int i = 0;
             while (i < pathPoints.Count)
             {
+                sprintPlayer = input.sprint ? p.SprintSpeed / p.MoveSpeed : 1f;
                 player.transform.position = Vector3.MoveTowards(
                     player.transform.position,
                     pathPoints[i],
@@ -95,6 +116,7 @@ public class StairController : MonoBehaviour, IInteractable
             int i = pathPoints.Count - 1;
             while (i >= 0)
             {
+                sprintPlayer = input.sprint ? p.SprintSpeed / p.MoveSpeed   : 1f;
                 player.transform.position = Vector3.MoveTowards(
                     player.transform.position,
                     pathPoints[i],
@@ -109,7 +131,7 @@ public class StairController : MonoBehaviour, IInteractable
         }
 
         isMoving = false;
-        p.moveStair = false;
+        p.move = false;
     }
 
     //height logic
@@ -167,6 +189,10 @@ public class StairController : MonoBehaviour, IInteractable
                 stepObj.transform.localPosition.x,
                 stepObj.transform.localPosition.y + box.size.y / 2,
                 stepObj.transform.localPosition.z);
+            BoxCollider boxInteract = Undo.AddComponent<BoxCollider>(this.gameObject);
+            boxInteract.size = new Vector3(3, 5, stepObj.transform.localScale.z);
+            boxInteract.center = box.center;
+            boxInteract.isTrigger = true;
         }
     }
 #endif
