@@ -23,11 +23,34 @@ public class ElevatorTypeReact : MonoBehaviour
     protected Dictionary<int, float> floorDistance; //floor long
 
     protected float baseY;//zero floor
+
+    protected BoxCollider box;//cabine zone, cached once
+    private int playerMask;
+
+    // Awake runs before any Start, so ElevatorController.Start can safely read T
+    protected virtual void Awake()
+    {
+        playerMask = LayerMask.GetMask("Player");
+
+        t = transform.Find("Cabine");
+        if (t == null)
+        {
+            Debug.LogError($"{name}: child object 'Cabine' not found", this);
+            enabled = false;
+            return;
+        }
+
+        box = t.GetComponent<BoxCollider>();
+        if (box == null)
+            Debug.LogError($"{name}: 'Cabine' has no BoxCollider (run Setup Interact Zone)", this);
+
+        baseY = t.position.y;
+    }
+
+    // player lives on another object, its singleton is ready only after all Awakes
     protected virtual void Start()
     {
         p = PlayerParametrs.Instance.player.GetComponent<ThirdPersonController>();
-        t = transform.Find("Cabine");
-        baseY = t.position.y;
     }
 
     protected virtual void Update()
@@ -100,9 +123,10 @@ public class ElevatorTypeReact : MonoBehaviour
     }
     protected bool PlayerInside() //player in cabine
     {
-        BoxCollider box = t.GetComponent<BoxCollider>();
+        if (box == null) return false;
+
         bool inside = Physics.CheckBox(box.bounds.center, box.bounds.extents, transform.rotation,
-             LayerMask.GetMask("Player"));
+             playerMask);
         withPlayer = inside;
         return withPlayer;
     }

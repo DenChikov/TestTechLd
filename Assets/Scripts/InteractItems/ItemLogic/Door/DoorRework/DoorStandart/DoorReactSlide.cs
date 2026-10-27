@@ -22,7 +22,7 @@ public class DoorReactSlide : DoorReact
     }
     protected override void UseDoor(float _animPos, float _duration)
     {
-        if (doorSequence != null && doorSequence.IsActive() && doorSequence.IsPlaying()) return;
+        doorSequence?.Kill();
         doorSequence = DOTween.Sequence();
 
         int start = doorOpenClose ? listDoor.Count - 1 : 0;

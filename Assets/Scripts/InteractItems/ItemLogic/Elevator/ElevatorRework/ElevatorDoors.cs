@@ -10,11 +10,15 @@ public class ElevatorDoors : MonoBehaviour
 
 
 
-    private void Start()
+    private void Awake()
     {
-        cabinDoor = transform.Find("Cabine").GetComponentInChildren<DoorReact>();
-        floorDoors = transform.Find("Doors")
-                .GetComponentsInChildren<DoorReact>()
+        Transform cabine = transform.Find("Cabine");
+        if (cabine != null)
+            cabinDoor = cabine.GetComponentInChildren<DoorReact>();
+
+        Transform doors = transform.Find("Doors");
+        if (doors != null)
+            floorDoors = doors.GetComponentsInChildren<DoorReact>()
                 .OrderBy(d => d.transform.position.y)
                 .ToList();
     }

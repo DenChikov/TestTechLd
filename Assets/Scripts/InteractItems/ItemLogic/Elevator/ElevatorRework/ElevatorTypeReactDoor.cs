@@ -4,18 +4,21 @@ using UnityEngine;
 
 public class ElevatorTypeReactDoor : ElevatorTypeReact
 {
+    protected bool moving;
     protected ElevatorDoors elevatorDoors;
     [SerializeField] private float closeDelay = 2f;
     private bool closeHandled;
-    protected override void Start()
+    protected override void Awake()
     {
-        base.Start();
+        base.Awake();
         elevatorDoors = GetComponent<ElevatorDoors>();
+        if (elevatorDoors == null)
+            Debug.LogError($"{name}: ElevatorDoors component not found on this object", this);
     }
     public override void React()
     {
         base.React();
-        if (playerFloor == cabineFloor && PlayerInside() == false)
+        if (elevatorDoors != null && playerFloor == cabineFloor && PlayerInside() == false)
         {
             elevatorDoors.OpenAt(playerFloor, durationDoor);
         }
@@ -40,17 +43,23 @@ public class ElevatorTypeReactDoor : ElevatorTypeReact
     }
     protected void CloseDoors()
     {
-        elevatorDoors.CloseAll(durationDoor);
+        if (elevatorDoors != null) elevatorDoors.CloseAll(durationDoor);
     }
     protected override void DoTweenChange(float _speedElevator, int _targetFloor,
     Dictionary<int, float> _floorDistance)
     {
-        elevatorDoors.CloseAll(durationDoor);
+        if (moving) return;
+        moving = true;
+
+        if (elevatorDoors != null) elevatorDoors.CloseAll(durationDoor);
+
+        DOVirtual.DelayedCall(durationDoor*3, () =>
         Move(_speedElevator, _targetFloor, _floorDistance).OnComplete(() =>
         {
             PlayerParametrs.Instance.player.transform.SetParent(null);
             p.move = false;
-            elevatorDoors.OpenAt(_targetFloor,durationDoor);
-        });
+            if (elevatorDoors != null) elevatorDoors.OpenAt(_targetFloor, durationDoor);
+            moving = false;
+        }));
     }
 }
